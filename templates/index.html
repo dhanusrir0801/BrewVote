@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BrewVote – Discover. Vote. Celebrate Coffee.</title>
+
+  <!-- Google Fonts: Poppins & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <!-- Toast Notification Container -->
+  <div id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- A. NAVIGATION BAR -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="brand-logo" aria-label="BrewVote Home">
+        <span class="logo-icon">
+          <i data-lucide="coffee"></i>
+        </span>
+        <span class="logo-text">Brew<span>Vote</span></span>
+      </a>
+
+      <button
+        class="mobile-menu-btn"
+        id="mobile-menu-btn"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+      >
+        <i data-lucide="menu"></i>
+      </button>
+
+      <nav class="nav-links" id="nav-links">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#explore" class="nav-link">Explore Coffees</a>
+        <a href="#leaderboard" class="nav-link">Leaderboard</a>
+        <a href="#about" class="nav-link">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- B. HERO SECTION -->
+    <section class="hero" id="home">
+      <div class="hero-overlay"></div>
+      <div class="container hero-content">
+        <div class="hero-badge">
+          <i data-lucide="sparkles"></i>
+          <span>Discover. Vote. Celebrate Coffee.</span>
+        </div>
+        <h1 class="hero-title">Every Coffee Has a Story. What's Your Favourite?</h1>
+        <p class="hero-subtitle">
+          Discover amazing coffee flavours and vote for the one you love.
+        </p>
+        <div class="hero-actions">
+          <a href="#explore" class="btn btn-primary">
+            <i data-lucide="cup-soda"></i>
+            <span>Explore Coffees</span>
+          </a>
+          <a href="#leaderboard" class="btn btn-secondary">
+            <i data-lucide="trophy"></i>
+            <span>View Leaderboard</span>
+          </a>
+        </div>
+
+        <!-- Subtle Specialty Coffee Highlights -->
+        <div class="hero-metrics">
+          <div class="metric-item">
+            <span class="metric-value">6</span>
+            <span class="metric-label">Signature Roasts</span>
+          </div>
+          <div class="metric-divider"></div>
+          <div class="metric-item">
+            <span class="metric-value" id="total-votes-hero">0</span>
+            <span class="metric-label">Community Votes Cast</span>
+          </div>
+          <div class="metric-divider"></div>
+          <div class="metric-item">
+            <span class="metric-value">100%</span>
+            <span class="metric-label">Specialty Arabica</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- C. COFFEE COLLECTION -->
+    <section class="section explore-section" id="explore">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Curated Menu</span>
+          <h2 class="section-title">Explore Signature Coffees</h2>
+          <p class="section-description">
+            Crafted with precision and passion. Cast your vote for the roast that defines your daily ritual.
+          </p>
+        </div>
+
+        <!-- Error Banner (Hidden by default) -->
+        <div id="error-banner" class="error-banner hidden" role="alert">
+          <i data-lucide="alert-circle"></i>
+          <span id="error-banner-text">Unable to load coffees right now.</span>
+          <button id="retry-fetch-btn" class="btn btn-small">Retry</button>
+        </div>
+
+        <!-- Loading Skeleton / Spinner -->
+        <div id="loading-state" class="loading-container">
+          <div class="spinner"></div>
+          <p>Brewing the latest coffee standings...</p>
+        </div>
+
+        <!-- Dynamic Coffee Cards Grid -->
+        <div id="coffee-grid" class="coffee-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- E. LEADERBOARD SECTION -->
+    <section class="section leaderboard-section" id="leaderboard">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Live Standings</span>
+          <h2 class="section-title">Community Leaderboard</h2>
+          <p class="section-description">
+            Real-time rankings powered by coffee enthusiasts around the world.
+          </p>
+        </div>
+
+        <!-- Top 3 Podium Showcase -->
+        <div id="podium-container" class="podium-grid"></div>
+
+        <!-- Full Ranked List -->
+        <div class="leaderboard-card">
+          <div class="leaderboard-table-header">
+            <span>Rank</span>
+            <span>Coffee Variety</span>
+            <span>Share of Votes</span>
+            <span class="text-right">Total Votes</span>
+          </div>
+          <div id="leaderboard-list" class="leaderboard-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- F. ABOUT SECTION -->
+    <section class="section about-section" id="about">
+      <div class="container">
+        <div class="about-card">
+          <div class="about-content">
+            <span class="section-tag">Our Philosophy</span>
+            <h2 class="section-title">Made for Coffee Lovers</h2>
+            <p class="about-text">
+              BrewVote brings coffee lovers together to discover and celebrate their favourite coffee flavours.
+            </p>
+            <p class="about-subtext">
+              Whether you appreciate the velvety sweetness of a handcrafted Caramel Latte, the bold intensity of a single-origin Espresso, or the crisp smoothness of slow-steeped Cold Brew, every cup tells a story worth sharing.
+            </p>
+            <div class="about-features">
+              <div class="feature-pill">
+                <i data-lucide="bean"></i>
+                <span>Ethically Sourced Beans</span>
+              </div>
+              <div class="feature-pill">
+                <i data-lucide="flame"></i>
+                <span>Small-Batch Roasted</span>
+              </div>
+              <div class="feature-pill">
+                <i data-lucide="heart"></i>
+                <span>Community Driven</span>
+              </div>
+            </div>
+          </div>
+          <div class="about-image-wrapper">
+            <img
+              src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80"
+              alt="Barista pouring latte art into a ceramic cup"
+              class="about-image"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- G. FOOTER -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="brand-logo footer-logo">
+          <span class="logo-icon">
+            <i data-lucide="coffee"></i>
+          </span>
+          <span class="logo-text">Brew<span>Vote</span></span>
+        </a>
+        <p class="footer-description">
+          Discover. Vote. Celebrate Coffee. Your daily destination for celebrating specialty coffee craftsmanship.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Navigation</h4>
+        <a href="#home">Home</a>
+        <a href="#explore">Explore Coffees</a>
+        <a href="#leaderboard">Leaderboard</a>
+        <a href="#about">About</a>
+      </div>
+
+      <div class="footer-social">
+        <h4>Connect With Us</h4>
+        <div class="social-icons">
+          <a href="#home" aria-label="Instagram" class="social-link">
+            <i data-lucide="instagram"></i>
+          </a>
+          <a href="#home" aria-label="Twitter" class="social-link">
+            <i data-lucide="twitter"></i>
+          </a>
+          <a href="#home" aria-label="Facebook" class="social-link">
+            <i data-lucide="facebook"></i>
+          </a>
+          <a href="#home" aria-label="YouTube" class="social-link">
+            <i data-lucide="youtube"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+        <p>&copy; 2026 BrewVote Specialty Coffee Co. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Frontend Logic -->
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
