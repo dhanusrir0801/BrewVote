@@ -31,3 +31,48 @@ BrewVote/
 │   ├── style.css
 │   └── script.js
 └── screenshots/
+
+## Installation and Setup
+
+### Prerequisites
+- Python 3.10 or above
+- Git
+
+### 1. Clone the repository
+```bash
+git clone https://github.com/dhanusrir0801/BrewVote.git
+cd BrewVote
+```
+
+### 2. Create virtual environment
+```bash
+python -m venv venv
+```
+
+### 3. Activate virtual environment (Windows)
+```bash
+venv\Scripts\activate
+```
+
+### 4. Install dependencies
+```bash
+pip install -r requirements.txt
+```
+
+### 5. Start the application
+```bash
+python app.py
+```
+
+### 6. Open in browser
+http://127.0.0.1:5001
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | /items | Retrieve all coffee items |
+| POST | /items/1/vote | Add one vote to coffee ID 1 |
+
+## Screenshot.
+![BrewVote Home Page](screenshots/brewvote-home.png)
